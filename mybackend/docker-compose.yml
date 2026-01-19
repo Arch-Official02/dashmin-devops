@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  dashmin:
+    build: .
+    container_name: dashmin_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=mybackend.settings
+      - DEBUG=False
+    restart: unless-stopped
